@@ -1,65 +1,141 @@
-import Image from "next/image";
+"use client";
+
+import Link from "next/link";
+import { motion } from "framer-motion";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+    <main className="min-h-screen bg-green-950 text-white">
+
+      {/* HERO */}
+      <section className="flex min-h-screen flex-col items-center justify-center px-6 text-center">
+        <motion.h1
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="max-w-4xl text-4xl md:text-5xl font-extrabold leading-tight"
+        >
+          San Pablo Colleges
+          <span className="block text-yellow-400 mt-2">
+            Digital Support & Student Portal
+          </span>
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mt-6 max-w-2xl text-lg text-green-200"
+        >
+          A centralized platform designed to support enrollment, communication,
+          and digital services for students, parents, personnel, and future SPCians.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="mt-10 flex flex-col sm:flex-row gap-4"
+        >
+          <Link
+            href="/auth/login"
+            className="rounded-full bg-yellow-400 px-8 py-3 font-semibold text-green-900 hover:bg-yellow-300 transition"
+          >
+            Login to Portal
+          </Link>
+
+          <Link
+            href="/auth/register"
+            className="rounded-full border border-yellow-400 px-8 py-3 font-semibold text-yellow-400 hover:bg-yellow-400 hover:text-green-900 transition"
+          >
+            Register
+          </Link>
+        </motion.div>
+      </section>
+
+      {/* ABOUT */}
+      <section className="bg-green-900 py-24 px-6">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-4xl text-center"
+        >
+          <h2 className="text-3xl font-bold text-yellow-400">
+            About the Portal
+          </h2>
+          <p className="mt-6 text-green-200 text-lg">
+            This project serves as a digital support system for San Pablo Colleges,
+            aiming to streamline school concerns such as enrollment inquiries,
+            announcements, and communication between the institution and its community.
           </p>
+        </motion.div>
+      </section>
+
+      {/* ADMISSIONS */}
+      <section className="py-24 px-6">
+        <div className="mx-auto max-w-6xl grid gap-10 md:grid-cols-3">
+          {[
+            {
+              title: "Enrollment Assistance",
+              desc: "Guidance for new and returning students regarding enrollment requirements and procedures.",
+            },
+            {
+              title: "Parent & Student Verification",
+              desc: "Secure access using student identification to ensure proper information visibility.",
+            },
+            {
+              title: "Administrative Oversight",
+              desc: "Role-based access for personnel and administrators to manage concerns efficiently.",
+            },
+          ].map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: index * 0.2 }}
+              className="rounded-xl bg-green-800 p-8 shadow-lg"
+            >
+              <h3 className="text-xl font-semibold text-yellow-400">
+                {item.title}
+              </h3>
+              <p className="mt-4 text-green-200">
+                {item.desc}
+              </p>
+            </motion.div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      {/* CONTACT */}
+      <section className="bg-green-900 py-24 px-6">
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <h2 className="text-3xl font-bold text-yellow-400">
+            Contact & Support
+          </h2>
+          <p className="mt-6 text-green-200 text-lg">
+            For enrollment concerns, technical support, or general inquiries,
+            this portal will serve as a primary communication channel between
+            San Pablo Colleges and its community.
+          </p>
+          <p className="mt-4 text-green-300 text-sm">
+            Office hours and contact forms will be integrated in future updates.
+          </p>
+        </motion.div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="border-t border-green-800 py-6 text-center text-sm text-green-300">
+        © {new Date().getFullYear()} San Pablo Colleges · Digital Support Portal
+      </footer>
+    </main>
   );
 }
